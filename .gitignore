@@ -1,0 +1,12 @@
+# Visual Studio & VS Code Temp Files
+.vs/
+.vscode/
+x64/
+Debug/
+Release/
+*.obj
+*.exe
+*.pdb
+*.user
+*.ipch
+.idea/
