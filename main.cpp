@@ -1,12 +1,33 @@
 #include "BoardGame_Framework.h"
+#include "Numerical_Tic-Tac-Toe.h"
+#include "XO_Game.h"
 #include <iostream>
+
+void play_xo() {
+    auto ui = std::make_shared<XOConsoleUI>();
+    auto board = std::make_shared<XOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_Numerical() {
+    auto ui = std::make_shared<NumericalConsoleUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
 
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
-            << "1. ....\n"
+            << "1. Classic X-O (3x3)\n"
+            << "2. Numerical Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -21,7 +42,10 @@ int main() {
 
         switch (choice) {
         case 1:
-            
+            play_xo();
+            break;
+        case 2:
+            play_Numerical();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
