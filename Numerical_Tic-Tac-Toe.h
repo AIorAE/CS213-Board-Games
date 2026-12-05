@@ -11,7 +11,6 @@ class NumericalBoard : public bgf::Board<int> {
 private:
     static constexpr int BLANK = 0;
     std::vector<bool> used;
-    bgf::Move<int>* move;
 
 public:
     NumericalBoard();
