@@ -37,7 +37,7 @@ bool NumericalBoard::undo_move(const bgf::Move<int>& move) {
 } // Optional method for Smart AI and Random bots
 
 bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
-    int s = move->get_symbol(); // لسه مش متأكد من دي بس فكرة ابتدائية   ###########################
+    int s = player.get_symbol();
 
     for (int i = 0; i < 3; ++i) {
         if ((board[i][0] > 0 && board[i][1] > 0 && board[i][2] > 0 && (board[i][0] + board[i][1] + board[i][2]) == 15) ||
@@ -47,7 +47,7 @@ bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
     }
 
     return (board[0][0] > 0 && board[1][1] > 0 && board[2][2] > 0 && (board[0][0] + board[1][1] + board[2][2]) == 15) || 
-        (board[0][0] > 0 && board[1][1] > 0 && board[2][2] > 0 && (board[0][0] + board[1][1] + board[2][2]) == 15);
+        (board[0][2] > 0 && board[1][1] > 0 && board[2][0] > 0 && (board[0][2] + board[1][1] + board[2][0]) == 15);
 }
 
 bool NumericalBoard::is_draw(const bgf::Player<int>& player) const {
@@ -80,6 +80,31 @@ std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
 
 NumericalConsoleUI::NumericalConsoleUI()
     : bgf::ConsoleUI<int>(3) {
+}
+
+void NumericalConsoleUI::display_board_matrix(const std::vector<std::vector<int>>& matrix) const {
+    if (matrix.empty() || matrix[0].empty()) return;
+
+    int rows = static_cast<int>(matrix.size());
+    int cols = static_cast<int>(matrix[0].size());
+
+    std::cout << "\n    ";
+    for (int j = 0; j < cols; ++j)
+        std::cout << std::setw(cell_width + 1) << j;
+    std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << std::setw(2) << i << " |";
+        for (int j = 0; j < cols; ++j)
+            if (matrix[i][j] != 0) {
+                std::cout << std::setw(cell_width) << matrix[i][j] << " |";
+            }
+            else {
+                std::cout << std::setw(cell_width) << ' ' << " |";
+            }
+        std::cout << "\n   " << std::string((cell_width + 2) * cols, '-') << "\n";
+    }
+    std::cout << std::endl;
 }
 
 std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
