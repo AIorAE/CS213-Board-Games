@@ -16,11 +16,11 @@ public:
     NumericalBoard();
 
     bool update_board(const bgf::Move<int>& move) override;
-    bool undo_move(const bgf::Move<int>& move) override; // Option for Smart AI and Random bots
+    //bool undo_move(const bgf::Move<int>& move) override; // Option for Smart AI and Random bots
     bool is_win(const bgf::Player<int>& player) const override;
     bool is_draw(const bgf::Player<int>& player) const override;
 
-    std::unique_ptr<bgf::Board<int>> clone() const override; // Option for Smart AI and Random bots
+    //std::unique_ptr<bgf::Board<int>> clone() const override; // Option for Smart AI and Random bots
     std::vector<bgf::Move<int>> get_valid_moves(int symbol) const override; // Option for Smart AI and Random bots
 };
 

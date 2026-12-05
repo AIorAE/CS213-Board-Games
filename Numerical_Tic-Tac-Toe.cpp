@@ -22,7 +22,7 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
     return true;
 }
 
-bool NumericalBoard::undo_move(const bgf::Move<int>& move) {
+/*bool NumericalBoard::undo_move(const bgf::Move<int>& move) {
     int x = move.get_x();
     int y = move.get_y();
     int sym = move.get_symbol();
@@ -34,7 +34,7 @@ bool NumericalBoard::undo_move(const bgf::Move<int>& move) {
     board[x][y] = BLANK;
     --n_moves;
     return true;
-} // Optional method for Smart AI and Random bots
+}*/ // Optional method for Smart AI
 
 bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
     int s = player.get_symbol();
@@ -54,18 +54,38 @@ bool NumericalBoard::is_draw(const bgf::Player<int>& player) const {
     return n_moves == 9 && !is_win(player);
 }
 
-std::unique_ptr<bgf::Board<int>> NumericalBoard::clone() const {
+/*std::unique_ptr<bgf::Board<int>> NumericalBoard::clone() const {
     return std::make_unique<NumericalBoard>(*this);
-} // Optional method for Smart AI and  Random bots
+}*/ // Optional method for Smart AI
 
 std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
     std::vector<bgf::Move<int>> moves;
-    moves.reserve(9 - n_moves);
+    
+    if (symbol == 1) {
+        moves.reserve(((9  - n_moves) * (5 - (n_moves / 2))));
+
+        for (int i = 0; i < rows; ++i) {
+            for (int j = 0; j < columns; ++j) {
+                if (board[i][j] == BLANK) {
+                    if (!used[1]) moves.emplace_back(i, j, 1);
+                    if (!used[3]) moves.emplace_back(i, j, 3);
+                    if (!used[5]) moves.emplace_back(i, j, 5);
+                    if (!used[7]) moves.emplace_back(i, j, 7);
+                    if (!used[9]) moves.emplace_back(i, j, 9);
+                }
+            }
+        }
+        return moves;
+    }
+    moves.reserve(((9 - n_moves) * (4 - floor((n_moves / 2)))));
 
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             if (board[i][j] == BLANK) {
-                moves.emplace_back(i, j, symbol);
+                if (!used[2]) moves.emplace_back(i, j, 2);
+                if (!used[4]) moves.emplace_back(i, j, 4);
+                if (!used[6]) moves.emplace_back(i, j, 6);
+                if (!used[8]) moves.emplace_back(i, j, 8);
             }
         }
     }
