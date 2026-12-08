@@ -22,20 +22,6 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
     return true;
 }
 
-/*bool NumericalBoard::undo_move(const bgf::Move<int>& move) {
-    int x = move.get_x();
-    int y = move.get_y();
-    int sym = move.get_symbol();
-
-    if (!in_bounds(x, y) || board[x][y] == BLANK || sym < 1 || sym > 9 || ((!(sym % 2 == 0) && !(n_moves % 2 == 0)) || (sym % 2 == 0 && n_moves % 2 == 0))) {
-        return false;
-    }
-    used[sym] = false;
-    board[x][y] = BLANK;
-    --n_moves;
-    return true;
-}*/ // Optional method for Smart AI
-
 bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
     int s = player.get_symbol();
 
@@ -53,10 +39,6 @@ bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
 bool NumericalBoard::is_draw(const bgf::Player<int>& player) const {
     return n_moves == 9 && !is_win(player);
 }
-
-/*std::unique_ptr<bgf::Board<int>> NumericalBoard::clone() const {
-    return std::make_unique<NumericalBoard>(*this);
-}*/ // Optional method for Smart AI
 
 std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
     std::vector<bgf::Move<int>> moves;
@@ -92,11 +74,7 @@ std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
     return moves;
 } // Optional method for Smart AI and  Random bots
 
-// ==================== NumericalMinimaxPlayer ====================
-// 
-//                انطلق يا عبدالرحمن ربنا يوفقك
-// 
-// ==================== XOConsoleUI ===============================
+// ==================== NumericalConsoleUI ====================
 
 NumericalConsoleUI::NumericalConsoleUI()
     : bgf::ConsoleUI<int>(3) {
@@ -135,8 +113,6 @@ std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_playe
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
-        /*case bgf::PlayerType::AI:
-            return std::make_shared<NumericalMinimaxPlayer>(name, symbol);*/
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<int>>(name, symbol, bgf::PlayerType::HUMAN);
