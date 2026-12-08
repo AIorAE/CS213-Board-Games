@@ -28,7 +28,7 @@ bool InfinityBoard::update_board(const bgf::Move<char>& move) {
     board[x][y] = sym;
     placed_moves.emplace_back(x,y);
     ++n_moves;
-    if(placed_moves.size() > 6){
+    if(placed_moves.size() > 6 && !has_line(sym)){
        auto t = placed_moves.front();
        board[t.first][t.second] = BLANK;
        placed_moves.pop_front();
@@ -37,7 +37,11 @@ bool InfinityBoard::update_board(const bgf::Move<char>& move) {
 }
 
 bool InfinityBoard::is_win(const bgf::Player<char>& player) const{
-    char s = player.get_symbol();
+    char sym = player.get_symbol();
+    return has_line(sym);
+}
+
+bool InfinityBoard::has_line(char s) const {
     for (int i = 0; i < 3; ++i) {
         if ((board[i][0] == s && board[i][1] == s && board[i][2] == s) ||
             (board[0][i] == s && board[1][i] == s && board[2][i] == s)) {
