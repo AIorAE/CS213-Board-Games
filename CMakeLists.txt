@@ -9,5 +9,4 @@ add_executable(CS213_Board_Games
         XO_Game.cpp
         Numerical_Tic-Tac-Toe.cpp
         Infinity_Tic-Tac-Toe.cpp
-        Infinity_Tic-Tac-Toe_UI.cpp
 )
