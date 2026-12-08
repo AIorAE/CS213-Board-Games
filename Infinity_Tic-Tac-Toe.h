@@ -11,7 +11,7 @@ class InfinityBoard : public bgf::Board<char>{
     private:
       static constexpr char BLANK = ' ';
       std::deque<std::pair<int, int>> placed_moves;
-
+      bool has_line(char s) const;
 
     public:
         InfinityBoard();
