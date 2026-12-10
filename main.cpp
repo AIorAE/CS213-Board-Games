@@ -1,9 +1,11 @@
 #include "BoardGame_Framework.h"
+#include "XO_Game.h"
 #include "Numerical_Tic-Tac-Toe.h"
 #include "Infinity_Tic-Tac-Toe.h"
-#include "XO_Game.h"
-#include <iostream>
+#include "sus.h"
+#include "Four_in_a_row.h"
 #include "5x5_Tic-Tac-Toe.h"
+#include <iostream>
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -29,6 +31,22 @@ void play_Infinity() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_SUS() {
+    auto ui = std::make_shared<sus_game::SUSConsoleUI>();
+    auto board = std::make_shared<sus_game::SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_Four_in_a_row() {
+    auto ui = std::make_shared<c4_game::ConnectFourConsoleUI>();
+    auto board = std::make_shared<c4_game::ConnectFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void play_5x5() {
     auto ui = std::make_shared<FivexFiveConsoleUI>();
     auto board = std::make_shared<FivexFiveBoard>();
@@ -45,8 +63,10 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Tic-Tac-Toe\n"
-            << "Infinity Tic-Tac-Toe\n"
-            << "4. 5 x 5 Tic-Tac-Toe\n"
+            << "3. Infinity Tic-Tac-Toe\n"
+            << "4. SUS\n"
+            << "5. Four-in-a-row\n"
+            << "6. 5x5 Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -70,6 +90,12 @@ int main() {
             play_Infinity();
             break;
         case 4:
+            play_SUS();
+            break;
+        case 5:
+            play_Four_in_a_row();
+            break;
+        case 6:
             play_5x5();
             break;
         default:
