@@ -1,8 +1,9 @@
 #include "BoardGame_Framework.h"
 #include "Numerical_Tic-Tac-Toe.h"
+#include "Infinity_Tic-Tac-Toe.h"
 #include "XO_Game.h"
 #include <iostream>
-#include "Infinity_Tic-Tac-Toe.h"
+#include "5x5_Tic-Tac-Toe.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -28,6 +29,14 @@ void play_Infinity() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_5x5() {
+    auto ui = std::make_shared<FivexFiveConsoleUI>();
+    auto board = std::make_shared<FivexFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -36,7 +45,8 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Tic-Tac-Toe\n"
-            << "3. Infinity Tic-Tac-Toe\n"
+            << "Infinity Tic-Tac-Toe\n"
+            << "4. 5 x 5 Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -58,6 +68,9 @@ int main() {
             break;
         case 3:
             play_Infinity();
+            break;
+        case 4:
+            play_5x5();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
