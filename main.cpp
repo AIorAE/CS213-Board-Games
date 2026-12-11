@@ -1,6 +1,11 @@
 #include "BoardGame_Framework.h"
-#include "Numerical_Tic-Tac-Toe.h"
 #include "XO_Game.h"
+#include "Numerical_Tic-Tac-Toe.h"
+#include "Infinity_Tic-Tac-Toe.h"
+#include "sus.h"
+#include "Four_in_a_row.h"
+#include "5x5_Tic-Tac-Toe.h"
+#include "4x4 Tic-Tac-Toe.h"
 #include <iostream>
 
 void play_xo() {
@@ -19,7 +24,46 @@ void play_Numerical() {
     bgf::GameEngine<int> game(board, players, ui);
     game.run();
 }
+void play_Infinity() {
+    auto ui = std::make_shared<InfinityUI>();
+    auto board = std::make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
 
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_SUS() {
+    auto ui = std::make_shared<sus_game::SUSConsoleUI>();
+    auto board = std::make_shared<sus_game::SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_Four_in_a_row() {
+    auto ui = std::make_shared<c4_game::ConnectFourConsoleUI>();
+    auto board = std::make_shared<c4_game::ConnectFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_5x5() {
+    auto ui = std::make_shared<FivexFiveConsoleUI>();
+    auto board = std::make_shared<FivexFiveBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_4x4() {
+    auto ui = std::make_shared<fourxfourConsoleUI>();
+    auto board = std::make_shared<fourxfourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 
 int main() {
     while (true) {
@@ -28,6 +72,11 @@ int main() {
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Tic-Tac-Toe\n"
+            << "3. Infinity Tic-Tac-Toe\n"
+            << "4. SUS\n"
+            << "5. Four-in-a-row\n"
+            << "6. 5x5 Tic-Tac-Toe\n"
+            << "7. 4x4 Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -46,6 +95,21 @@ int main() {
             break;
         case 2:
             play_Numerical();
+            break;
+        case 3:
+            play_Infinity();
+            break;
+        case 4:
+            play_SUS();
+            break;
+        case 5:
+            play_Four_in_a_row();
+            break;
+        case 6:
+            play_5x5();
+            break;
+        case 7:
+            play_4x4();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
