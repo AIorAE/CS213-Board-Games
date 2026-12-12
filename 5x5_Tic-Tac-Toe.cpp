@@ -196,8 +196,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FivexFiveConsoleUI::setup_play
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-        case bgf::PlayerType::AI:
-            return std::make_shared<FivexFiveMinimaxPlayer>(name, symbol);
+        /*case bgf::PlayerType::AI:
+            return std::make_shared<FivexFiveMinimaxPlayer>(name, symbol);*/
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
