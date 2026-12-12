@@ -5,6 +5,7 @@
 #include "sus.h"
 #include "Four_in_a_row.h"
 #include "5x5_Tic-Tac-Toe.h"
+#include "Word_Tic-tac-toe.h"
 #include "4x4 Tic-Tac-Toe.h"
 #include <iostream>
 
@@ -56,6 +57,14 @@ void play_5x5() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_Word() {
+    auto ui = std::make_shared<WordConsoleUI>();
+    auto board = std::make_shared<WordBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void play_4x4() {
     auto ui = std::make_shared<fourxfourConsoleUI>();
     auto board = std::make_shared<fourxfourBoard>();
@@ -76,7 +85,8 @@ int main() {
             << "4. SUS\n"
             << "5. Four-in-a-row\n"
             << "6. 5x5 Tic-Tac-Toe\n"
-            << "7. 4x4 Tic-Tac-Toe\n"
+            << "7. Word Tic-Tac-Toe\n"
+            << "8. 4x4 Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -109,6 +119,9 @@ int main() {
             play_5x5();
             break;
         case 7:
+            play_Word();
+            break;
+        case 8:
             play_4x4();
             break;
         default:
