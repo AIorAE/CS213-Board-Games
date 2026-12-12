@@ -24,11 +24,11 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 };
 
-class FivexFiveMinimaxPlayer : public bgf::Player<char> {
-private:
-    char opponent_symbol() const;
-    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
-
+//class FivexFiveMinimaxPlayer : public bgf::Player<char> {
+//private:
+//    char opponent_symbol() const;
+//    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+//
 //public:
 //    FivexFiveMinimaxPlayer(std::string name, char symbol);
 //
