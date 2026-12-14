@@ -2,7 +2,6 @@
 #include "XO_Game.h"
 #include "Numerical_Tic-Tac-Toe.h"
 #include "Infinity_Tic-Tac-Toe.h"
-#include "Memory_Tic_Tac_Toe.h"
 #include "sus.h"
 #include "Four_in_a_row.h"
 #include "5x5_Tic-Tac-Toe.h"
@@ -29,14 +28,6 @@ void play_Numerical() {
 void play_Infinity() {
     auto ui = std::make_shared<InfinityUI>();
     auto board = std::make_shared<InfinityBoard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-void play_Memory() {
-    auto ui = std::make_shared<memory_game::MemoryConsoleUI>();
-    auto board = std::make_shared<memory_game::MemoryBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -91,12 +82,11 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical Tic-Tac-Toe\n"
             << "3. Infinity Tic-Tac-Toe\n"
-            << "4. Memory Tic-Tac-Toe\n"
-            << "5. SUS\n"
-            << "6. Four-in-a-row\n"
-            << "7. 5x5 Tic-Tac-Toe\n"
-            << "8. Word Tic-Tac-Toe\n"
-            << "9. 4x4 Tic-Tac-Toe\n"
+            << "4. SUS\n"
+            << "5. Four-in-a-row\n"
+            << "6. 5x5 Tic-Tac-Toe\n"
+            << "7. Word Tic-Tac-Toe\n"
+            << "8. 4x4 Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -120,21 +110,18 @@ int main() {
             play_Infinity();
             break;
         case 4:
-            play_Memory();
+            play_SUS();
             break;
         case 5:
-                play_SUS();
-                break;
-        case 6:
             play_Four_in_a_row();
             break;
-        case 7:
+        case 6:
             play_5x5();
             break;
-        case 8:
+        case 7:
             play_Word();
             break;
-        case 9:
+        case 8:
             play_4x4();
             break;
         default:
