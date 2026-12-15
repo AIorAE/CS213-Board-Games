@@ -113,6 +113,10 @@ std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_playe
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
+        case bgf::PlayerType::AI:
+            display_message("Smart AI is not available.");
+            prompt_player_type(label);
+            break;
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<int>>(name, symbol, bgf::PlayerType::HUMAN);
