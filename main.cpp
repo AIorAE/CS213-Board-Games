@@ -7,6 +7,8 @@
 #include "5x5_Tic-Tac-Toe.h"
 #include "Word_Tic-tac-toe.h"
 #include "4x4 Tic-Tac-Toe.h"
+#include "Misere_Tic-Tac-Toe.h"
+#include "Diamond_Tic-Tac-Toe.h"
 #include <iostream>
 
 void play_xo() {
@@ -73,7 +75,20 @@ void play_4x4() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
-
+void play_misere() {
+    auto board = std::make_shared<MisereBoard>();
+    auto ui = std::make_shared<MisereConsoleUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
+void play_diamond() {
+    auto board = std::make_shared<DiamondBoard>();
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -87,6 +102,8 @@ int main() {
             << "6. 5x5 Tic-Tac-Toe\n"
             << "7. Word Tic-Tac-Toe\n"
             << "8. 4x4 Tic-Tac-Toe\n"
+            << "9. Misere Tic-Tac-Toe\n"
+            << "10. Diamond Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -123,6 +140,12 @@ int main() {
             break;
         case 8:
             play_4x4();
+            break;
+        case 9:
+            play_misere();
+            break;
+        case 10:
+            play_diamond();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
