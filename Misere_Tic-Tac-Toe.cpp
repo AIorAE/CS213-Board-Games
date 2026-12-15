@@ -34,11 +34,12 @@ bool MisereBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
+// Misere: a player never wins by making their own line,
+// so is_win is always false. The player who makes a line LOSES (see is_lose).
 bool MisereBoard::is_win(const bgf::Player<char>&) const {
     return false;
 }
-// Misere: a player never wins by making their own line,
-// so is_win is always false. The player who makes a line LOSES (see is_lose).
+
 bool MisereBoard::is_lose(const bgf::Player<char>& player) const {
     return has_three_in_a_row(player.get_symbol());
 }
@@ -62,10 +63,6 @@ std::vector<bgf::Move<char>> MisereBoard::get_valid_moves(char symbol) const {
 
 
 // Creates both players. Smart AI is not available for this game.
-MisereConsoleUI::MisereConsoleUI()
-    : bgf::ConsoleUI<char>(3) {
-}
-
 std::array<std::shared_ptr<bgf::Player<char>>, 2> MisereConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
@@ -91,7 +88,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MisereConsoleUI::setup_players
 std::optional<bgf::Move<char>> MisereConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-              << "), enter x and y (0 to 2) [Avoid 3-in-a-row!]: ";
+              << "), enter row and column (0 to 2) [Avoid 3-in-a-row!]: ";
 
     while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
         std::cin.clear();

@@ -107,11 +107,7 @@ std::vector<bgf::Move<char>> DiamondBoard::get_valid_moves(char symbol) const {
 }
 
 
-
-DiamondConsoleUI::DiamondConsoleUI()
-    : bgf::ConsoleUI<char>(3) {
-}
-// Smart AI is not available for this game, so that option is rejected.
+// Creates both players. Smart AI is not available for this game.
 std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_players() {
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
@@ -137,7 +133,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondConsoleUI::setup_player
 std::optional<bgf::Move<char>> DiamondConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-              << "), enter x and y (0 to 4, '.' cells only): ";
+              << "), enter row and column (0 to 4, '.' cells only): ";
 
     while (!(std::cin >> x >> y) || x < 0 || x > 4 || y < 0 || y > 4) {
         std::cin.clear();

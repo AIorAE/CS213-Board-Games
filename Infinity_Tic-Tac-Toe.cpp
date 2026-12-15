@@ -55,79 +55,39 @@ bool InfinityBoard::has_line(char s) const {
         (board[0][2] == s && board[1][1] == s && board[2][0] == s);
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2>
-InfinityUI::setup_players() {
+// Creates both players. Smart AI is not available for this game.
+std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityUI::setup_players() {
+    auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
+        std::string name = prompt_player_name(label);
+        bgf::PlayerType type = prompt_player_type(label);
 
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+        while (type == bgf::PlayerType::AI) {
+            display_message("Smart AI is not available for Infinity Tic-Tac-Toe. Please choose Human or Random Computer.");
+            type = prompt_player_type(label);
+        }
 
-    // Player 1
-    std::string name = prompt_player_name("Player 1");
-    bgf::PlayerType type = prompt_player_type("Player 1");
+        if (type == bgf::PlayerType::RANDOM) {
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        }
+        return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+    };
 
-    while (type == bgf::PlayerType::AI) {
-        display_message("Smart AI is not available in Infinity Tic-Tac-Toe.");
-        type = prompt_player_type("Player 1");
-    }
-
-    if (type == bgf::PlayerType::RANDOM) {
-        players[0] = std::make_shared<bgf::RandomPlayer<char>>(name, 'X');
-    }
-    else if (type == bgf::PlayerType::HUMAN) {
-        players[0] = std::make_shared<bgf::Player<char>>(name, 'X', type);
-    }
-
-    // Player 2
-    name = prompt_player_name("Player 2");
-    type = prompt_player_type("Player 2");
-
-    while (type == bgf::PlayerType::AI) {
-        display_message("Smart AI is not available in Infinity Tic-Tac-Toe.");
-        type = prompt_player_type("Player 2");
-    }
-
-    if (type == bgf::PlayerType::RANDOM) {
-        players[1] = std::make_shared<bgf::RandomPlayer<char>>(name, 'O');
-    }
-    else if (type == bgf::PlayerType::HUMAN) {
-        players[1] = std::make_shared<bgf::Player<char>>(name, 'O', type);
-    }
-
-    return players;
+    return {
+        create_player("Player X", 'X'),
+        create_player("Player O", 'O')
+    };
 }
 
+std::optional<bgf::Move<char>> InfinityUI::get_human_move(const bgf::Player<char>& player) {
+    int x, y;
+    std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
+              << "), enter row and column (0 to 2): ";
 
-std::optional<bgf::Move<char>> InfinityUI::get_human_move(
-    const bgf::Player<char>& player
-) {
-    int row, col;
-
-    const bgf::Board<char>* board = player.get_board_ptr();
-
-    while (true) {
-
-        std::cout << "Enter row and column: ";
-
-        if (!(std::cin >> row >> col)) {
-            std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
-            std::cout << "Invalid input. Enter numbers only.\n";
-            continue;
-        }
-
-
-        if (!board->in_bounds(row, col)) {
-            std::cout << "Invalid position. Try again.\n";
-            continue;
-        }
-
-        if (board->get_cell(row, col) != ' ') {
-            std::cout << "Cell is occupied. Try again.\n";
-            continue;
-        }
-
-        break;
+    while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Invalid input. Enter two numbers between 0 and 2: ";
     }
 
-    return bgf::Move<char>(row, col, player.get_symbol());
+    return bgf::Move<char>(x, y, player.get_symbol());
 }
