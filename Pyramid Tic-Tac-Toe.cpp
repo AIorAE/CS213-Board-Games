@@ -184,3 +184,46 @@ std::optional<bgf::Move<char>> pyramidConsoleUI::get_human_move(const bgf::Playe
 
     return bgf::Move<char>(x, y, player.get_symbol());
 }
+
+void pyramidConsoleUI::display_board_matrix(const std::vector<std::vector<char>>& matrix) const {
+    if (matrix.empty() || matrix[0].empty()) return;
+
+    int rows = static_cast<int>(matrix.size());
+    int cols = static_cast<int>(matrix[0].size());
+    const int cell_width = 3;
+
+    std::cout << "\n  ";
+    for (int j = 0; j < cols; ++j) {
+        std::cout << std::setw(cell_width + 1) << j;
+    }
+    std::cout << "\n";
+
+    auto in_pyramid = [](int r, int c) {
+        return (r == 0 && c == 2) ||
+               (r == 1 && c >= 1 && c <= 3) ||
+               (r == 2 && c >= 0 && c <= 4);
+    };
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << std::setw(2) << i << "|";
+        for (int j = 0; j < cols; ++j) {
+            if (in_pyramid(i, j)) {
+                char val = (matrix[i][j] == ' ' || matrix[i][j] == '\0') ? '.' : matrix[i][j];
+                std::cout << std::setw(cell_width) << val << "|";
+            } else {
+                std::cout << std::string(cell_width + 1, ' ');
+            }
+        }
+
+        std::cout << "\n   ";
+        for (int j = 0; j < cols; ++j) {
+            if (in_pyramid(i, j)) {
+                std::cout << std::string(cell_width + 1, '-');
+            } else {
+                std::cout << std::string(cell_width + 1, ' ');
+            }
+        }
+        std::cout << "\n";
+    }
+    std::cout << std::endl;
+}
