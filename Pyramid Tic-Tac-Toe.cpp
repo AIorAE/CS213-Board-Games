@@ -205,11 +205,11 @@ void pyramidConsoleUI::display_board_matrix(const std::vector<std::vector<char>>
     };
 
     for (int i = 0; i < rows; ++i) {
-        std::cout << std::setw(2) << i << "|";
+        std::cout << std::setw(2) << i << " ";
         for (int j = 0; j < cols; ++j) {
             if (in_pyramid(i, j)) {
-                char val = (matrix[i][j] == ' ' || matrix[i][j] == '\0') ? '.' : matrix[i][j];
-                std::cout << std::setw(cell_width) << val << "|";
+                char val = (matrix[i][j] == '\0') ? ' ' : matrix[i][j];
+                std::cout << std::setw(cell_width) << val << " ";
             } else {
                 std::cout << std::string(cell_width + 1, ' ');
             }
@@ -227,3 +227,4 @@ void pyramidConsoleUI::display_board_matrix(const std::vector<std::vector<char>>
     }
     std::cout << std::endl;
 }
+
