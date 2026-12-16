@@ -174,7 +174,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> pyramidConsoleUI::setup_player
 std::optional<bgf::Move<char>> pyramidConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-        << "), enter x and y (0 to 2) and y (0 to 4): ";
+        << "), enter x  (0 to 2) and y (0 to 4): ";
 
     while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 4) {
         std::cin.clear();
@@ -183,4 +183,35 @@ std::optional<bgf::Move<char>> pyramidConsoleUI::get_human_move(const bgf::Playe
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());
+}
+
+void pyramidConsoleUI::display_board_matrix(const std::vector<std::vector<char>>& matrix) const {
+    if (matrix.empty() || matrix[0].empty()) return;
+
+    int rows = static_cast<int>(matrix.size());
+    int cols = static_cast<int>(matrix[0].size());
+    const int cell_width = 3;
+
+    std::cout << "\n  ";
+    for (int j = 0; j < cols; ++j) {
+        std::cout << std::setw(cell_width + 1) << j;
+    }
+    std::cout << "\n  " << std::string((cell_width + 2) * cols, '-') << "\n";
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << std::setw(2) << i << "|";
+        for (int j = 0; j < cols; ++j) {
+            bool in_pyramid = (i == 0 && j == 2) ||
+                              (i == 1 && j >= 1 && j <= 3) ||
+                              (i == 2 && j >= 0 && j <= 4);
+
+            if (in_pyramid) {
+                std::cout << std::setw(cell_width) << matrix[i][j] << "|";
+            } else {
+                std::cout << std::string(cell_width, ' ') << " ";
+            }
+        }
+        std::cout << "\n  " << std::string((cell_width + 2) * cols, '-') << "\n";
+    }
+    std::cout << std::endl;
 }
