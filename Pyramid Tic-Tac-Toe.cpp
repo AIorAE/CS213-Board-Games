@@ -190,13 +190,6 @@ void pyramidConsoleUI::display_board_matrix(const std::vector<std::vector<char>>
 
     int rows = static_cast<int>(matrix.size());
     int cols = static_cast<int>(matrix[0].size());
-    const int cell_width = 3;
-
-    std::cout << "\n  ";
-    for (int j = 0; j < cols; ++j) {
-        std::cout << std::setw(cell_width + 1) << j;
-    }
-    std::cout << "\n";
 
     auto in_pyramid = [](int r, int c) {
         return (r == 0 && c == 2) ||
@@ -204,26 +197,61 @@ void pyramidConsoleUI::display_board_matrix(const std::vector<std::vector<char>>
                (r == 2 && c >= 0 && c <= 4);
     };
 
-    for (int i = 0; i < rows; ++i) {
-        std::cout << std::setw(2) << i << " ";
-        for (int j = 0; j < cols; ++j) {
-            if (in_pyramid(i, j)) {
-                char val = (matrix[i][j] == '\0') ? ' ' : matrix[i][j];
-                std::cout << std::setw(cell_width) << val << " ";
-            } else {
-                std::cout << std::string(cell_width + 1, ' ');
-            }
-        }
+    const std::string cell_top = "---+";
+    const std::string empty_cell_top = "    ";
+    const std::string cell_empty_slot = "    ";
 
-        std::cout << "\n   ";
+    std::cout << "\n    ";
+    for (int j = 0; j < cols; ++j) {
+        std::cout << j << "   ";
+    }
+    std::cout << "\n";
+
+    for (int i = 0; i < rows; ++i) {
+        std::cout << "    ";
         for (int j = 0; j < cols; ++j) {
             if (in_pyramid(i, j)) {
-                std::cout << std::string(cell_width + 1, '-');
+                if (j == 0 || !in_pyramid(i, j - 1)) {
+                    std::cout << "+" << cell_top;
+                } else {
+                    std::cout << cell_top;
+                }
             } else {
-                std::cout << std::string(cell_width + 1, ' ');
+                std::cout << empty_cell_top;
             }
         }
         std::cout << "\n";
+
+        std::cout << " " << i << "  ";
+        for (int j = 0; j < cols; ++j) {
+            if (in_pyramid(i, j)) {
+                char val = (matrix[i][j] == '\0') ? ' ' : matrix[i][j];
+                if (j == 0 || !in_pyramid(i, j - 1)) {
+                    std::cout << "| " << val << " |";
+                } else {
+                    std::cout << " " << val << " |";
+                }
+            } else {
+                std::cout << cell_empty_slot;
+            }
+        }
+        std::cout << "\n";
+
+        if (i == rows - 1) {
+            std::cout << "    ";
+            for (int j = 0; j < cols; ++j) {
+                if (in_pyramid(i, j)) {
+                    if (j == 0 || !in_pyramid(i, j - 1)) {
+                        std::cout << "+" << cell_top;
+                    } else {
+                        std::cout << cell_top;
+                    }
+                } else {
+                    std::cout << empty_cell_top;
+                }
+            }
+            std::cout << "\n";
+        }
     }
     std::cout << std::endl;
 }
